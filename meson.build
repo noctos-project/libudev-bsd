@@ -73,6 +73,18 @@ if cc.has_member('struct dirent', 'd_type', prefix : '#include <dirent.h>')
 	config_h.set('HAVE_DIRENT_D_TYPE', '1')
 endif
 
+# illumos and Solaris: makedev() is declared in <sys/mkdev.h>, and the
+# Ethernet definitions are in <sys/ethernet.h>.
+if cc.has_header('sys/mkdev.h')
+	config_h.set('HAVE_SYS_MKDEV_H', '1')
+endif
+if cc.has_header('net/ethernet.h')
+	config_h.set('HAVE_NET_ETHERNET_H', '1')
+endif
+if cc.has_header('sys/ethernet.h')
+	config_h.set('HAVE_SYS_ETHERNET_H', '1')
+endif
+
 if cc.has_header('sys/cdefs.h')
 	config_h.set('HAVE_SYS_CDEFS_H', '1')
 endif

@@ -33,6 +33,12 @@
 #include <netinet/if_ether.h>
 #elif defined(__NetBSD__) 
 #include <net/if_ether.h>
+#elif defined(HAVE_SYS_ETHERNET_H) && !defined(HAVE_NET_ETHERNET_H)
+/* illumos, Solaris */
+#include <sys/ethernet.h>
+#ifndef ETHER_ADDR_LEN
+#define	ETHER_ADDR_LEN	ETHERADDRL
+#endif
 #else
 #include <net/ethernet.h>
 #endif

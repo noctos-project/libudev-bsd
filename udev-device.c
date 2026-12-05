@@ -23,10 +23,16 @@
  * SUCH DAMAGE.
  */
 
+#include "config.h"
+
 #include <sys/types.h>
 #include <sys/stat.h>
 #ifdef __linux__
 #include <sys/sysmacros.h>
+#endif
+#ifdef HAVE_SYS_MKDEV_H
+/* illumos, Solaris: makedev() */
+#include <sys/mkdev.h>
 #endif
 
 #include <stdarg.h>
