@@ -32,7 +32,21 @@
 #ifndef	_SYS_TREE_H_
 #define	_SYS_TREE_H_
 
+#include "config.h"
+#ifdef HAVE_SYS_CDEFS_H
 #include <sys/cdefs.h>
+#endif
+
+/*
+ * Without <sys/cdefs.h> (illumos), or with a C library whose cdefs.h does
+ * not define them (glibc), supply what this header uses.
+ */
+#ifndef __unused
+#define	__unused	__attribute__((__unused__))
+#endif
+#ifndef __inline
+#define	__inline	inline
+#endif
 
 /*
  * This file defines data structures for different types of trees:
@@ -342,7 +356,7 @@ struct {								\
 #define RB_FLIP_RIGHT(elm, field)	(RB_BITS(elm, field) ^= RB_RED_R)
 #define RB_RED_LEFT(elm, field)		((RB_BITS(elm, field) & RB_RED_L) != 0)
 #define RB_RED_RIGHT(elm, field)	((RB_BITS(elm, field) & RB_RED_R) != 0)
-#define RB_PARENT(elm, field)		((typeof(RB_LEFT(elm, field)))	\
+#define RB_PARENT(elm, field)		((__typeof__(RB_LEFT(elm, field)))	\
 					 (RB_BITS(elm, field) & ~RB_RED_MASK))
 #define RB_ROOT(head)			(head)->rbh_root
 #define RB_EMPTY(head)			(RB_ROOT(head) == NULL)

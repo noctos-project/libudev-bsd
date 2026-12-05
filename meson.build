@@ -63,6 +63,10 @@ if cc.has_header('net/if_dl.h')
 	config_h.set('HAVE_NET_IF_DL_H', '1')
 endif
 
+if cc.has_header('sys/cdefs.h')
+	config_h.set('HAVE_SYS_CDEFS_H', '1')
+endif
+
 if cc.has_header('sys/tree.h')
 	config_h.set('HAVE_SYS_TREE_H', '1')
 endif
