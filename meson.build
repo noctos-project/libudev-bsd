@@ -63,6 +63,11 @@ if cc.has_header('net/if_dl.h')
 	config_h.set('HAVE_NET_IF_DL_H', '1')
 endif
 
+# struct dirent has no d_type on illumos and Solaris.
+if cc.has_member('struct dirent', 'd_type', prefix : '#include <dirent.h>')
+	config_h.set('HAVE_DIRENT_D_TYPE', '1')
+endif
+
 if cc.has_header('sys/cdefs.h')
 	config_h.set('HAVE_SYS_CDEFS_H', '1')
 endif

@@ -204,7 +204,18 @@ scandir_sub(char *path, int off, int rem, struct scandir_ctx *ctx)
 		off += len;
 		rem -= len;
 
-		if ((ctx->recursive) && (ent->d_type == DT_DIR)) {
+#ifdef HAVE_DIRENT_D_TYPE
+		mode_t type = DTTOIF(ent->d_type);
+#else
+		/*
+		 * No d_type in struct dirent (illumos, Solaris): ask for
+		 * the type of the entry itself, not of what a link points to.
+		 */
+		struct stat st;
+		mode_t type = lstat(path, &st) == 0 ? (st.st_mode & S_IFMT) : 0;
+#endif
+
+		if ((ctx->recursive) && S_ISDIR(type)) {
 			if (rem < 1)
 				break;
 			path[off] = '/';
@@ -216,7 +227,7 @@ scandir_sub(char *path, int off, int rem, struct scandir_ctx *ctx)
 			off--;
 			rem++;
 		} else {
-			ret = (ctx->cb)(path, DTTOIF(ent->d_type), ctx->args);
+			ret = (ctx->cb)(path, type, ctx->args);
 		}
 		off -= len;
 		rem += len;
