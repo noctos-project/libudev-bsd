@@ -120,6 +120,10 @@ endif
 libudevbsd_so_version = '0.0.0'
 # Dependencies
 thread_dep = dependency('threads')
+# illumos and Solaris keep the socket functions (socket, connect,
+# getifaddrs, if_nametoindex) in libsocket, with libnsl beside it.
+socket_dep = cc.find_library('socket', required : false)
+nsl_dep = cc.find_library('nsl', required : false)
 
 pkgconfig = import('pkgconfig')
 
@@ -159,6 +163,8 @@ endif
 
 deps_libudevbsd = [
 	thread_dep,
+	socket_dep,
+	nsl_dep,
 	devinfo_dep,
 	procstat_dep
 ]
