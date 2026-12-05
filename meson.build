@@ -19,6 +19,11 @@ dir_src         = join_paths(meson.current_source_dir())
 # Compiler setup
 cc = meson.get_compiler('c')
 cflags = ['-fvisibility=hidden', '-D_GNU_SOURCE']
+# illumos and Solaris: with a strict C standard the system headers hide
+# everything beyond it (strlcpy, pipe2, strchrnul, ...) unless asked.
+if host_machine.system() == 'sunos'
+	cflags += ['-D__EXTENSIONS__']
+endif
 add_project_arguments(cflags, language: 'c')
 
 # config.h

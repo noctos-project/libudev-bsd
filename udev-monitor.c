@@ -50,6 +50,16 @@
 #define	DEVD_SOCK_PATH		NDEVD_SOCKET
 #elif defined(__FreeBSD__) || defined(__DragonFly__)
 #define	DEVD_SOCK_PATH		"/var/run/devd.seqpacket.pipe"
+#elif defined(__sun)
+/*
+ * illumos has no devd. A program that is not root cannot subscribe to
+ * sysevents itself (sysevent_bind_handle(3SYSEVENT) wants the privileged
+ * user), so events are expected from a relay service that speaks devd's
+ * protocol on a socket of the same kind and name. Until such a service
+ * runs, the monitor works and never reports anything: the thread below
+ * retries the connection once a second.
+ */
+#define	DEVD_SOCK_PATH		"/var/run/devd.seqpacket.pipe"
 #endif
 
 #define	DEVD_RECONNECT_INTERVAL	1000	/* reconnect after 1 second */

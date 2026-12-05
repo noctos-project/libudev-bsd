@@ -468,7 +468,7 @@ udev_fido_enumerate(struct udev_enumerate *ue)
 }
 #endif
 
-#if defined(__FreeBSD__) || defined(__DragonFly__)
+#if defined(__FreeBSD__) || defined(__DragonFly__) || defined(__sun)
 int
 udev_dev_monitor(char *msg, char *syspath, size_t syspathlen)
 {

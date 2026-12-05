@@ -170,6 +170,22 @@ static const struct subsystem_config subsystems[] = {
 		.create_handler = create_mouse_handler,
 	},
 #endif
+#if defined(__sun)
+	/*
+	 * illumos: the console keyboard and mouse. Each is one stream that
+	 * carries every keyboard, or every mouse, of the console (conskbd,
+	 * consms), speaking the VUID protocol, not evdev.
+	 */
+	{
+		.subsystem = "input",
+		.syspath = DEV_PATH_ROOT "/kbd",
+		.create_handler = create_keyboard_handler,
+	}, {
+		.subsystem = "input",
+		.syspath = DEV_PATH_ROOT "/mouse",
+		.create_handler = create_mouse_handler,
+	},
+#endif
 
 };
 
